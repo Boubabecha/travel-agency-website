@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destinations - TravelDream</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-blue: #0066cc;
+        --accent-teal: #00a896;
+        --text-dark: #1a1a1a;
+        --text-light: #666666;
+        --bg-light: #f8f9fa;
+        --white: #ffffff;
+        --border-color: #e0e0e0;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      /* ===== HEADER ===== */
+      .header {
+        background: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+      }
+
+      .logo h1 {
+        color: var(--primary-blue);
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary-blue);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-teal);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* ===== FILTER SECTION ===== */
+      /* ===== FILTER SECTION (COMPACT VERSION) ===== */
+      .filters-section {
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--accent-teal)
+        );
+        color: var(--white);
+        padding: 1rem 1rem; /* smaller height */
+        text-align: center;
+      }
+
+      .filters-section h2 {
+        margin-bottom: 1rem;
+        font-size: 1.6rem; /* smaller title */
+      }
+
+      .filters {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.6rem; /* reduced padding */
+        border-radius: 6px;
+      }
+
+      .filter-group label {
+        font-size: 0.8rem; /* smaller label */
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+      }
+
+      .filters select {
+        padding: 0.4rem 0.8rem; /* smaller input */
+        border: none;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        background: var(--white);
+        color: var(--text-dark);
+        min-width: 150px; /* reduced width */
+      }
+
+      .filters button {
+        padding: 0.5rem 1.2rem; /* smaller button */
+        border: 2px solid var(--white);
+        border-radius: 4px;
+        font-size: 0.9rem; /* smaller text */
+        cursor: pointer;
+        background: transparent;
+        color: var(--white);
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .filters button:hover {
+        background: var(--white);
+        color: var(--primary-blue);
+      }
+
+      /* ===== DESTINATIONS ===== */
+      .destinations-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+
+      .results-count {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--text-light);
+        font-size: 1.1rem;
+      }
+
+      .destinations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .destination-card {
+        background: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .destination-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .destination-image {
+        width: 100%;
+        height: 220px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .destination-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: var(--accent-teal);
+        color: var(--white);
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .destination-info {
+        padding: 1.5rem;
+      }
+
+      .destination-info h3 {
+        color: var(--primary-blue);
+        margin-bottom: 0.5rem;
+        font-size: 1.5rem;
+      }
+
+      .destination-description {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+
+      .destination-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .destination-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent-teal);
+      }
+
+      .destination-type {
+        background: var(--bg-light);
+        padding: 0.4rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        color: var(--text-dark);
+      }
+
+      /* ===== TOOLTIP ===== */
+      .tooltip {
+        position: absolute;
+        background: rgba(0, 0, 0, 0.9);
+        color: var(--white);
+        padding: 0.8rem 1rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        z-index: 1000;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        max-width: 250px;
+      }
+
+      .tooltip.show {
+        opacity: 1;
+      }
+
+      /* ===== MODAL ===== */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-content {
+        background-color: var(--white);
+        padding: 0;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 700px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        animation: slideUp 0.3s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-header {
+        position: relative;
+        height: 300px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .modal-close {
+        position: absolute;
+        right: 1rem;
+        top: 1rem;
+        font-size: 2rem;
+        cursor: pointer;
+        color: var(--white);
+        background: rgba(0, 0, 0, 0.5);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .modal-close:hover {
+        background: rgba(0, 0, 0, 0.8);
+        transform: rotate(90deg);
+      }
+
+      .modal-body {
+        padding: 2rem;
+      }
+
+      .modal-title {
+        color: var(--primary-blue);
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .modal-price {
+        font-size: 2rem;
+        color: var(--accent-teal);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-details {
+        color: var(--text-dark);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+
+      .modal-details strong {
+        color: var(--primary-blue);
+      }
+
+      .modal-features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .feature-item {
+        background: var(--bg-light);
+        padding: 1rem;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .feature-icon {
+        font-size: 1.5rem;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn-primary {
+        flex: 1;
+        background: var(--primary-blue);
+        color: var(--white);
+        padding: 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-teal);
+        transform: scale(1.02);
+      }
+
+      .btn-secondary {
+        flex: 1;
+        background: var(--bg-light);
+        color: var(--text-dark);
+        padding: 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--primary-blue);
+        color: var(--primary-blue);
+      }
+
+      /* ===== FOOTER ===== */
+      .footer {
+        background: var(--text-dark);
+        color: var(--white);
+        margin-top: 4rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 3rem 2rem;
+      }
+
+      .footer-section h4 {
+        color: var(--accent-teal);
+        margin-bottom: 1rem;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .destinations-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .filters {
+          flex-direction: column;
+        }
+
+        .filters select {
+          width: 100%;
+        }
+
+        .modal-features {
+          grid-template-columns: 1fr;
+        }
+
+        .modal-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <h1>TravelDream</h1>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-link">Accueil</a>
+          <a href="destinations.html" class="nav-link active">Destinations</a>
+          <a href="booking.html" class="nav-link">Réservations</a>
+          <a href="about.html" class="nav-link">À propos</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Filter Section -->
+    <section class="filters-section">
+      <h2>Explorez nos Destinations</h2>
+      <div class="filters">
+        <div class="filter-group">
+          <label>Type de voyage</label>
+          <select id="typeFilter">
+            <option value="">Tous les types</option>
+            <option value="plage">Plage</option>
+            <option value="aventure">Aventure</option>
+            <option value="culture">Culture</option>
+            <option value="famille">Famille</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Budget</label>
+          <select id="budgetFilter">
+            <option value="">Tous les budgets</option>
+            <option value="economique">Économique</option>
+            <option value="moyen">Moyen</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <button onclick="filterDestinations()">Filtrer</button>
+        <button onclick="resetFilters()">Réinitialiser</button>
+      </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section class="destinations-container">
+      <div class="results-count" id="resultsCount">6 destinations trouvées</div>
+      <div class="destinations-grid" id="destinationsGrid"></div>
+    </section>
+
+    <!-- Destination Detail Modal -->
+    <div id="detailModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header" id="modalHeader">
+          <span class="modal-close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>TravelDream</h4>
+          <p>Réalisant vos rêves de voyage depuis 2015</p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>Téléphone: +216 71 123 456</p>
+          <p>Email: info@traveldream.tn</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const destinations = [
+        {
+          id: 1,
+          name: "Maldives",
+          type: "plage",
+          budget: "premium",
+          price: "2500€",
+          description: "Paradis tropical avec plages de sable blanc",
+          image:
+            "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&h=600&fit=crop",
+          accommodation: "Bungalows de luxe sur l'eau",
+          activities: [
+            "Plongée sous-marine",
+            "Snorkeling",
+            "Spa",
+            "Yoga sur plage",
+          ],
+          duration: "7 jours",
+          season: "Novembre - Avril",
+          details:
+            "Les Maldives offrent une expérience unique avec des eaux cristallines, une faune marine exceptionnelle et des hébergements de luxe. Parfait pour les couples et les amateurs de plongée.",
+        },
+        {
+          id: 2,
+          name: "Japon",
+          type: "culture",
+          budget: "moyen",
+          price: "1800€",
+          description: "Découvrez la culture et la tradition japonaise",
+          image:
+            "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&h=600&fit=crop",
+          accommodation: "Hôtels traditionnels (Ryokan)",
+          activities: [
+            "Visite de temples",
+            "Cérémonie du thé",
+            "Cuisine japonaise",
+            "Jardins zen",
+          ],
+          duration: "10 jours",
+          season: "Avril, Octobre-Novembre",
+          details:
+            "Explorez le Japon authentique entre temples ancestraux, jardins zen et gastronomie raffinée. Une immersion culturelle inoubliable dans un pays où tradition et modernité coexistent harmonieusement.",
+        },
+        {
+          id: 3,
+          name: "Maroc",
+          type: "aventure",
+          budget: "economique",
+          price: "900€",
+          description: "Aventure dans le désert et les medinas",
+          image:
+            "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=800&h=600&fit=crop",
+          accommodation: "Riads traditionnels",
+          activities: ["Sahara 4x4", "Trekking", "Souks", "Cuisine locale"],
+          duration: "5 jours",
+          season: "Octobre - Avril",
+          details:
+            "Vivez l'aventure marocaine entre dunes du Sahara, médinas colorées et hospitalité berbère. Une expérience authentique à petit prix dans un pays aux mille couleurs.",
+        },
+        {
+          id: 4,
+          name: "Suisse",
+          type: "aventure",
+          budget: "premium",
+          price: "2200€",
+          description: "Montagnes majestueuses et lacs cristallins",
+          image:
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+          accommodation: "Chalets de montagne",
+          activities: ["Randonnée", "Ski", "Excursions lac", "Alpinisme"],
+          duration: "7 jours",
+          season: "Juin-Septembre, Décembre-Février",
+          details:
+            "La Suisse vous offre des paysages alpins spectaculaires, des lacs d'un bleu profond et des villages pittoresques. Destination idéale pour les amateurs de nature et de sports outdoor.",
+        },
+        {
+          id: 5,
+          name: "Égypte",
+          type: "culture",
+          budget: "economique",
+          price: "1200€",
+          description: "Explorez les merveilles de l'Égypte antique",
+          image:
+            "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=800&h=600&fit=crop",
+          accommodation: "Hôtels classiques",
+          activities: ["Pyramides", "Temples", "Croisière Nil", "Musées"],
+          duration: "6 jours",
+          season: "Octobre - Avril",
+          details:
+            "Plongez dans 5000 ans d'histoire avec les pyramides, le Sphinx et les temples majestueux. Une destination fascinante pour les passionnés d'archéologie et d'histoire ancienne.",
+        },
+        {
+          id: 6,
+          name: "Costa Rica",
+          type: "famille",
+          budget: "moyen",
+          price: "1600€",
+          description: "Jungle luxuriante avec faune et flore",
+          image:
+            "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQTBlKXheMSEIsUNng-zGvjYB_uCct7xJ9d7bHnkh5UCe1LYJyTjeWwh9f9XwRYm8ED7xnGJhpN5BLOCxhVH8TE7iU&s=19",
+          accommodation: "Lodges écologiques",
+          activities: ["Observation faune", "Plages", "Tyrolienne", "Volcans"],
+          duration: "8 jours",
+          season: "Décembre - Avril",
+          details:
+            "Le Costa Rica est un paradis pour les amoureux de la nature avec sa biodiversité exceptionnelle, ses plages immaculées et ses volcans actifs. Parfait pour des vacances en famille aventureuses.",
+        },
+      ];
+
+      let filteredDestinations = [...destinations];
+
+      function loadDestinations() {
+        const grid = document.getElementById("destinationsGrid");
+        grid.innerHTML = filteredDestinations
+          .map(
+            (dest) => `
+                <div class="destination-card" 
+                     onclick="openModal(${dest.id})"
+                     onmouseenter="showTooltip(event, 'Cliquez pour voir les détails')"
+                     onmouseleave="hideTooltip()">
+                    <div class="destination-image" style="background-image: url('${dest.image}')">
+                        <div class="destination-badge">${dest.budget}</div>
+                    </div>
+                    <div class="destination-info">
+                        <h3>${dest.name}</h3>
+                        <p class="destination-description">${dest.description}</p>
+                        <div class="destination-meta">
+                            <span class="destination-price">${dest.price}</span>
+                            <span class="destination-type">${dest.type}</span>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+
+        updateResultsCount();
+      }
+
+      function filterDestinations() {
+        const typeFilter = document.getElementById("typeFilter").value;
+        const budgetFilter = document.getElementById("budgetFilter").value;
+
+        filteredDestinations = destinations.filter((dest) => {
+          return (
+            (!typeFilter || dest.type === typeFilter) &&
+            (!budgetFilter || dest.budget === budgetFilter)
+          );
+        });
+
+        loadDestinations();
+      }
+
+      function resetFilters() {
+        document.getElementById("typeFilter").value = "";
+        document.getElementById("budgetFilter").value = "";
+        filteredDestinations = [...destinations];
+        loadDestinations();
+      }
+
+      function updateResultsCount() {
+        const count = filteredDestinations.length;
+        document.getElementById(
+          "resultsCount"
+        ).textContent = `${count} destination${count > 1 ? "s" : ""} trouvée${
+          count > 1 ? "s" : ""
+        }`;
+      }
+
+      function openModal(destId) {
+        const dest = destinations.find((d) => d.id === destId);
+        if (!dest) return;
+
+        const modal = document.getElementById("detailModal");
+        const modalHeader = document.getElementById("modalHeader");
+        const modalBody = document.getElementById("modalBody");
+
+        modalHeader.style.backgroundImage = `url('${dest.image}')`;
+
+        modalBody.innerHTML = `
+                <h2 class="modal-title">${dest.name}</h2>
+                <div class="modal-price">${dest.price} par personne</div>
+                <p class="modal-details">${dest.details}</p>
+                
+                <div class="modal-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">🏨</span>
+                        <span><strong>Hébergement:</strong> ${
+                          dest.accommodation
+                        }</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⏱️</span>
+                        <span><strong>Durée:</strong> ${dest.duration}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">☀️</span>
+                        <span><strong>Meilleure saison:</strong> ${
+                          dest.season
+                        }</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎯</span>
+                        <span><strong>Type:</strong> ${dest.type}</span>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <strong style="color: var(--primary-blue); display: block; margin-bottom: 1rem;">Activités incluses:</strong>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        ${dest.activities
+                          .map(
+                            (activity) =>
+                              `<span style="background: var(--bg-light); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">${activity}</span>`
+                          )
+                          .join("")}
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="bookDestination('${
+                      dest.name
+                    }')">
+                        Réserver maintenant
+                    </button>
+                    <button class="btn-secondary" onclick="alert('Informations envoyées par email!')">
+                        Plus d'infos
+                    </button>
+                </div>
+            `;
+
+        modal.classList.add("show");
+      }
+
+      function closeModal() {
+        document.getElementById("detailModal").classList.remove("show");
+      }
+
+      function bookDestination(destName) {
+        alert(`Redirection vers la réservation pour ${destName}...`);
+        closeModal();
+      }
+
+      function showTooltip(event, text) {
+        const tooltip = document.getElementById("tooltip");
+        tooltip.textContent = text;
+        tooltip.style.left = event.pageX + 10 + "px";
+        tooltip.style.top = event.pageY + 10 + "px";
+        tooltip.classList.add("show");
+      }
+
+      function hideTooltip() {
+        document.getElementById("tooltip").classList.remove("show");
+      }
+
+      // Close modal when clicking outside
+      window.onclick = (event) => {
+        const modal = document.getElementById("detailModal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+
+      // Initialize
+      loadDestinations();
+    </script>
+  </body>
+</html>

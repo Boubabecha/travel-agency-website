@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Réservation - TravelDream</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-blue: #0066cc;
+        --accent-teal: #00a896;
+        --success-green: #28a745;
+        --error-red: #dc3545;
+        --text-dark: #1a1a1a;
+        --text-light: #666666;
+        --bg-light: #f8f9fa;
+        --white: #ffffff;
+        --border-color: #e0e0e0;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        background: var(--bg-light);
+      }
+
+      /* ===== HEADER ===== */
+      .header {
+        background: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+      }
+
+      .logo h1 {
+        color: var(--primary-blue);
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary-blue);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-teal);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* ===== BOOKING CONTAINER ===== */
+      .booking-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+
+      .booking-container h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        color: var(--primary-blue);
+        margin-bottom: 3rem;
+      }
+
+      .booking-wrapper {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+      }
+
+      /* ===== FORM SECTION ===== */
+      .booking-form-section {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .form-section-title {
+        color: var(--primary-blue);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--accent-teal);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      .form-group label .required {
+        color: var(--error-red);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.9rem;
+        border: 2px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+      }
+
+      .form-group input.error,
+      .form-group select.error {
+        border-color: var(--error-red);
+      }
+
+      .form-group input.success,
+      .form-group select.success {
+        border-color: var(--success-green);
+      }
+
+      .error-message {
+        color: var(--error-red);
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .form-divider {
+        border: none;
+        border-top: 2px solid var(--border-color);
+        margin: 2rem 0;
+      }
+
+      /* ===== SUMMARY SECTION ===== */
+      .booking-summary-section {
+        position: sticky;
+        top: 100px;
+        height: fit-content;
+      }
+
+      .booking-summary {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .booking-summary h3 {
+        color: var(--primary-blue);
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .summary-item span:first-child {
+        color: var(--text-light);
+      }
+
+      .summary-item span:last-child {
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+
+      .summary-item.total {
+        font-size: 1.3rem;
+        border-bottom: none;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 2px solid var(--primary-blue);
+      }
+
+      .summary-item.total span {
+        color: var(--accent-teal);
+        font-weight: 700;
+      }
+
+      .price-breakdown {
+        background: var(--bg-light);
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        font-size: 0.9rem;
+      }
+
+      .price-breakdown-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+      }
+
+      /* ===== BUTTONS ===== */
+      .submit-button {
+        background: var(--primary-blue);
+        color: var(--white);
+        padding: 1.2rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+      }
+
+      .submit-button:hover:not(:disabled) {
+        background: var(--accent-teal);
+        transform: scale(1.02);
+      }
+
+      .submit-button:disabled {
+        background: var(--text-light);
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      /* ===== MODAL ===== */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: var(--white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 600px;
+        box-shadow: var(--shadow-lg);
+        animation: slideUp 0.3s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .success-icon {
+        font-size: 4rem;
+        color: var(--success-green);
+        margin-bottom: 1rem;
+      }
+
+      .modal-header h2 {
+        color: var(--success-green);
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .confirmation-details {
+        background: var(--bg-light);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 2rem 0;
+      }
+
+      .confirmation-details p {
+        margin-bottom: 0.8rem;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .confirmation-details p strong {
+        color: var(--primary-blue);
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .btn-primary {
+        flex: 1;
+        background: var(--primary-blue);
+        color: var(--white);
+        padding: 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-teal);
+      }
+
+      .btn-secondary {
+        flex: 1;
+        background: var(--bg-light);
+        color: var(--text-dark);
+        padding: 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--primary-blue);
+        color: var(--primary-blue);
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .booking-wrapper {
+          grid-template-columns: 1fr;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .booking-summary-section {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <h1>TravelDream</h1>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-link">Accueil</a>
+          <a href="destinations.html" class="nav-link">Destinations</a>
+          <a href="booking.html" class="nav-link active">Réservations</a>
+          <a href="about.html" class="nav-link">À propos</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Booking Section -->
+    <section class="booking-container">
+      <h2>Réservez votre Voyage</h2>
+      <div class="booking-wrapper">
+        <!-- Booking Form -->
+        <div class="booking-form-section">
+          <form id="bookingForm">
+            <h3 class="form-section-title">🏖️ Détails du Voyage</h3>
+
+            <div class="form-group">
+              <label for="destination"
+                >Destination <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="destination"
+                name="destination"
+                placeholder="Ex: Maldives, Paris, Tokyo..."
+              />
+              <span class="error-message" id="destination-error"
+                >Veuillez entrer une destination</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="travelType"
+                >Type de Voyage <span class="required">*</span></label
+              >
+              <select id="travelType" name="travelType">
+                <option value="">Sélectionner un type</option>
+                <option value="plage">Plage</option>
+                <option value="aventure">Aventure</option>
+                <option value="culture">Culture</option>
+                <option value="famille">Famille</option>
+              </select>
+              <span class="error-message" id="travelType-error"
+                >Veuillez sélectionner un type</span
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="departDate"
+                  >Date de Départ <span class="required">*</span></label
+                >
+                <input type="date" id="departDate" name="departDate" />
+                <span class="error-message" id="departDate-error"
+                  >Date invalide</span
+                >
+              </div>
+              <div class="form-group">
+                <label for="returnDate"
+                  >Date de Retour <span class="required">*</span></label
+                >
+                <input type="date" id="returnDate" name="returnDate" />
+                <span class="error-message" id="returnDate-error"
+                  >Date invalide</span
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="passengers"
+                >Nombre de Passagers <span class="required">*</span></label
+              >
+              <input
+                type="number"
+                id="passengers"
+                name="passengers"
+                min="1"
+                max="10"
+                value="1"
+              />
+              <span class="error-message" id="passengers-error"
+                >Entre 1 et 10 passagers</span
+              >
+            </div>
+
+            <hr class="form-divider" />
+
+            <h3 class="form-section-title">👤 Informations Personnelles</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName"
+                  >Prénom <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  placeholder="Rabeb"
+                />
+                <span class="error-message" id="firstName-error"
+                  >Prénom requis</span
+                >
+              </div>
+              <div class="form-group">
+                <label for="lastName"
+                  >Nom <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  placeholder="Becha"
+                />
+                <span class="error-message" id="lastName-error"
+                  >Nom requis</span
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="rabeb.becha@example.com"
+              />
+              <span class="error-message" id="email-error">Email invalide</span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone"
+                >Téléphone <span class="required">*</span></label
+              >
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+216 XX XXX XXX"
+              />
+              <span class="error-message" id="phone-error"
+                >Téléphone invalide</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="comments">Demandes spéciales (optionnel)</label>
+              <textarea
+                id="comments"
+                name="comments"
+                rows="3"
+                placeholder="Allergies, préférences de chambre, etc."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">
+              Continuer vers le paiement
+            </button>
+          </form>
+        </div>
+
+        <!-- Booking Summary -->
+        <div class="booking-summary-section">
+          <div class="booking-summary">
+            <h3>Récapitulatif</h3>
+            <div class="summary-item">
+              <span>Destination:</span>
+              <span id="summaryDestination">-</span>
+            </div>
+            <div class="summary-item">
+              <span>Type de Voyage:</span>
+              <span id="summaryType">-</span>
+            </div>
+            <div class="summary-item">
+              <span>Dates:</span>
+              <span id="summaryDates">-</span>
+            </div>
+            <div class="summary-item">
+              <span>Passagers:</span>
+              <span id="summaryPassengers">-</span>
+            </div>
+            <div class="summary-item">
+              <span>Durée:</span>
+              <span id="summaryDuration">-</span>
+            </div>
+
+            <div class="price-breakdown">
+              <div class="price-breakdown-item">
+                <span>Prix par personne:</span>
+                <span id="pricePerPerson">-</span>
+              </div>
+              <div class="price-breakdown-item">
+                <span>Nombre de nuits:</span>
+                <span id="numberOfNights">-</span>
+              </div>
+              <div class="price-breakdown-item">
+                <span>Passagers:</span>
+                <span id="passengerCount">-</span>
+              </div>
+            </div>
+
+            <div class="summary-item total">
+              <span>Total:</span>
+              <span id="summaryPrice">0€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="success-icon">✓</div>
+          <h2>Réservation Confirmée!</h2>
+          <p>Votre demande a été enregistrée avec succès</p>
+        </div>
+        <div id="confirmationDetails" class="confirmation-details"></div>
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="processPayment()">
+            Procéder au Paiement
+          </button>
+          <button class="btn-secondary" onclick="closeModal()">Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("bookingForm");
+      const fields = [
+        "destination",
+        "travelType",
+        "departDate",
+        "returnDate",
+        "passengers",
+        "firstName",
+        "lastName",
+        "email",
+        "phone",
+      ];
+
+      // Set minimum date to today
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("departDate").setAttribute("min", today);
+      document.getElementById("returnDate").setAttribute("min", today);
+
+      // Real-time validation
+      fields.forEach((field) => {
+        const input = document.getElementById(field);
+        input.addEventListener("input", () => {
+          validateField(field);
+          updateSummary();
+        });
+        input.addEventListener("blur", () => validateField(field));
+      });
+
+      function validateField(fieldName) {
+        const input = document.getElementById(fieldName);
+        const errorMsg = document.getElementById(`${fieldName}-error`);
+        let isValid = true;
+
+        // Reset
+        input.classList.remove("error", "success");
+        if (errorMsg) errorMsg.classList.remove("show");
+
+        // Validation rules
+        switch (fieldName) {
+          case "destination":
+            isValid = input.value.trim().length >= 2;
+            break;
+          case "travelType":
+            isValid = input.value !== "";
+            break;
+          case "departDate":
+            isValid = input.value && new Date(input.value) >= new Date(today);
+            if (isValid) {
+              document
+                .getElementById("returnDate")
+                .setAttribute("min", input.value);
+            }
+            break;
+          case "returnDate":
+            const departDate = document.getElementById("departDate").value;
+            isValid =
+              input.value && new Date(input.value) > new Date(departDate);
+            if (!isValid && errorMsg) {
+              errorMsg.textContent = "Doit être après la date de départ";
+            }
+            break;
+          case "passengers":
+            isValid = input.value >= 1 && input.value <= 10;
+            break;
+          case "firstName":
+          case "lastName":
+            isValid = input.value.trim().length >= 2;
+            break;
+          case "email":
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            isValid = emailRegex.test(input.value);
+            break;
+          case "phone":
+            const phoneRegex = /^[\d\s\+\-\(\)]+$/;
+            isValid =
+              phoneRegex.test(input.value) &&
+              input.value.replace(/\D/g, "").length >= 8;
+            break;
+        }
+
+        if (isValid) {
+          input.classList.add("success");
+        } else if (input.value) {
+          input.classList.add("error");
+          if (errorMsg) errorMsg.classList.add("show");
+        }
+
+        return isValid;
+      }
+
+      function updateSummary() {
+        const destination = document.getElementById("destination").value || "-";
+        const travelType = document.getElementById("travelType").value || "-";
+        const departDate = document.getElementById("departDate").value;
+        const returnDate = document.getElementById("returnDate").value;
+        const passengers =
+          parseInt(document.getElementById("passengers").value) || 0;
+
+        document.getElementById("summaryDestination").textContent = destination;
+        document.getElementById("summaryType").textContent = travelType;
+        document.getElementById("summaryPassengers").textContent =
+          passengers || "-";
+
+        if (departDate && returnDate) {
+          const start = new Date(departDate);
+          const end = new Date(returnDate);
+          const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+
+          if (days > 0) {
+            document.getElementById(
+              "summaryDates"
+            ).textContent = `${start.toLocaleDateString(
+              "fr-FR"
+            )} - ${end.toLocaleDateString("fr-FR")}`;
+            document.getElementById(
+              "summaryDuration"
+            ).textContent = `${days} jour${days > 1 ? "s" : ""}`;
+            document.getElementById("numberOfNights").textContent = days;
+
+            // Calculate price
+            const basePrice = 150; // Base price per day per person
+            const pricePerPerson = basePrice * days;
+            const totalPrice = pricePerPerson * passengers;
+
+            document.getElementById(
+              "pricePerPerson"
+            ).textContent = `${pricePerPerson}€`;
+            document.getElementById("passengerCount").textContent = passengers;
+            document.getElementById(
+              "summaryPrice"
+            ).textContent = `${totalPrice}€`;
+          } else {
+            document.getElementById("summaryDates").textContent = "-";
+            document.getElementById("summaryDuration").textContent = "-";
+            document.getElementById("summaryPrice").textContent = "0€";
+          }
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Validate all fields
+        let allValid = true;
+        fields.forEach((field) => {
+          if (!validateField(field)) {
+            allValid = false;
+          }
+        });
+
+        if (!allValid) {
+          alert("Veuillez corriger les erreurs dans le formulaire");
+          return;
+        }
+
+        // Show confirmation modal
+        showConfirmation();
+      });
+
+      function showConfirmation() {
+        const data = {
+          destination: document.getElementById("destination").value,
+          type: document.getElementById("travelType").value,
+          departDate: document.getElementById("departDate").value,
+          returnDate: document.getElementById("returnDate").value,
+          passengers: document.getElementById("passengers").value,
+          firstName: document.getElementById("firstName").value,
+          lastName: document.getElementById("lastName").value,
+          email: document.getElementById("email").value,
+          phone: document.getElementById("phone").value,
+        };
+
+        const start = new Date(data.departDate);
+        const end = new Date(data.returnDate);
+        const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+        const price = 150 * days * data.passengers;
+
+        document.getElementById("confirmationDetails").innerHTML = `
+                <p><strong>Nom:</strong> <span>${data.firstName} ${
+          data.lastName
+        }</span></p>
+                <p><strong>Email:</strong> <span>${data.email}</span></p>
+                <p><strong>Téléphone:</strong> <span>${data.phone}</span></p>
+                <p><strong>Destination:</strong> <span>${
+                  data.destination
+                }</span></p>
+                <p><strong>Type:</strong> <span>${data.type}</span></p>
+                <p><strong>Période:</strong> <span>${start.toLocaleDateString(
+                  "fr-FR"
+                )} - ${end.toLocaleDateString("fr-FR")}</span></p>
+                <p><strong>Durée:</strong> <span>${days} jour${
+          days > 1 ? "s" : ""
+        }</span></p>
+                <p><strong>Passagers:</strong> <span>${
+                  data.passengers
+                }</span></p>
+                <p style="font-size: 1.3rem; margin-top: 1rem;"><strong>Prix total:</strong> <span style="color: var(--accent-teal);">${price}€</span></p>
+            `;
+
+        document.getElementById("confirmationModal").classList.add("show");
+      }
+
+      function closeModal() {
+        document.getElementById("confirmationModal").classList.remove("show");
+      }
+
+      function processPayment() {
+        alert(
+          "Redirection vers la plateforme de paiement sécurisée...\n\nVous serez redirigé vers notre partenaire de paiement pour finaliser votre réservation."
+        );
+        closeModal();
+        form.reset();
+        updateSummary();
+      }
+
+      // Close modal when clicking outside
+      window.onclick = (event) => {
+        const modal = document.getElementById("confirmationModal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+    </script>
+  </body>
+</html>

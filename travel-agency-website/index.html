@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelDream - Accueil</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-blue: #0066cc;
+        --accent-teal: #00a896;
+        --text-dark: #1a1a1a;
+        --text-light: #666666;
+        --bg-light: #f8f9fa;
+        --white: #ffffff;
+        --border-color: #e0e0e0;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ===== HEADER & NAVIGATION ===== */
+      .header {
+        background: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+      }
+
+      .logo h1 {
+        color: var(--primary-blue);
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary-blue);
+        transform: translateY(-2px);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-teal);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* ===== HERO SECTION ===== */
+      .hero {
+        position: relative;
+        height: 600px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .slideshow-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      .slide.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .slide-content {
+        text-align: center;
+        color: var(--white);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        z-index: 2;
+        animation: slideUp 1s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .slide-content h2 {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+
+      .slide-content p {
+        font-size: 1.5rem;
+      }
+
+      .slide-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.5rem;
+        padding: 1rem;
+        color: var(--white);
+        background: rgba(0, 0, 0, 0.5);
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        z-index: 3;
+        user-select: none;
+      }
+
+      .slide-nav:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+
+      .slide-nav.prev {
+        left: 20px;
+      }
+      .slide-nav.next {
+        right: 20px;
+      }
+
+      .cta-button {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary-blue);
+        color: var(--white);
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 4;
+        box-shadow: var(--shadow-lg);
+        animation: colorChange 3s infinite;
+      }
+
+      @keyframes colorChange {
+        0%,
+        100% {
+          background: var(--primary-blue);
+        }
+        50% {
+          background: var(--accent-teal);
+        }
+      }
+
+      .cta-button:hover {
+        transform: translateX(-50%) scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+      }
+
+      /* ===== SERVICES SECTION ===== */
+      .services {
+        background: var(--bg-light);
+        padding: 4rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .services h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--primary-blue);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.6s ease-out backwards;
+      }
+
+      .service-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .service-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .service-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .service-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .service-card h3 {
+        color: var(--primary-blue);
+        margin-bottom: 0.5rem;
+      }
+
+      .service-card p {
+        color: var(--text-light);
+      }
+
+      /* ===== PROMOTIONS SECTION ===== */
+      .promotions {
+        padding: 4rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .promotions h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--primary-blue);
+      }
+
+      .promotions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .promo-card {
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--accent-teal)
+        );
+        color: var(--white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .promo-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.5s;
+      }
+
+      .promo-card:hover::before {
+        left: 100%;
+      }
+
+      .promo-card:hover {
+        transform: scale(1.05) rotate(-1deg);
+      }
+
+      .promo-badge {
+        background: rgba(255, 255, 255, 0.2);
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+
+      .promo-card h3 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .promo-card p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      .promo-details {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin-top: 1rem;
+      }
+
+      /* ===== FOOTER ===== */
+      .footer {
+        background: var(--text-dark);
+        color: var(--white);
+        margin-top: 4rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 3rem 2rem;
+      }
+
+      .footer-section h4 {
+        color: var(--accent-teal);
+        margin-bottom: 1rem;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-icon {
+        color: var(--white);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .social-icon:hover {
+        color: var(--accent-teal);
+      }
+
+      .footer-bottom {
+        background: rgba(0, 0, 0, 0.3);
+        text-align: center;
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* ===== RESPONSIVE DESIGN ===== */
+      @media (max-width: 768px) {
+        .nav-menu {
+          gap: 1rem;
+        }
+
+        .slide-content h2 {
+          font-size: 1.8rem;
+        }
+
+        .slide-content p {
+          font-size: 1rem;
+        }
+
+        .hero {
+          height: 400px;
+        }
+
+        .services-grid,
+        .promotions-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-container {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 1rem;
+        }
+
+        .nav-menu {
+          flex-direction: column;
+          gap: 0.5rem;
+          text-align: center;
+        }
+
+        .slide-content h2 {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <h1>TravelDream</h1>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-link active">Accueil</a>
+          <a href="destinations.html" class="nav-link">Destinations</a>
+          <a href="booking.html" class="nav-link">Réservations</a>
+          <a href="about.html" class="nav-link">À propos</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Banner with Slideshow -->
+    <section class="hero">
+      <div class="slideshow-container">
+        <div
+          class="slide"
+          style="
+            background-image: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRMs9tIkYatIN9qNUowmUF2cMGLBkAVflhLWFaNmBjXb6IHGlDJO6yE8G0viqb-xuyKyhN3B-J1hW0eNM4MC8IOkcw&s=19');
+          "
+        >
+          <div class="slide-content">
+            <h2>Découvrez vos destinations de rêve</h2>
+            <p>à prix compétitifs</p>
+          </div>
+        </div>
+
+        <div
+          class="slide"
+          style="
+            background-image: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQTBlKXheMSEIsUNng-zGvjYB_uCct7xJ9d7bHnkh5UCe1LYJyTjeWwh9f9XwRYm8ED7xnGJhpN5BLOCxhVH8TE7iU&s=19');
+          "
+        >
+          <div class="slide-content">
+            <h2>Voyages en Famille</h2>
+            <p>Créez des souvenirs inoubliables</p>
+          </div>
+        </div>
+
+        <div
+          class="slide"
+          style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/510705274.jpg?k=5c96ca489e1f941daacf9da1aeffce42dbfaa69afcb35a186cb1297ee24a07c1&o="
+        >
+          <div class="slide-content">
+            <h2>Escapades Romantiques</h2>
+            <p>Moments magiques en amoureux</p>
+          </div>
+        </div>
+
+        <div
+          class="slide"
+          style="
+            background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/407440730.jpg?k=7e2532743388ca686a37571a84e1e3e122fb487f4a6df1d6049e28b1c3c2428c&o=');
+          "
+        >
+          <div class="slide-content">
+            <h2>Hôtels de Luxe</h2>
+            <p>Profitez d’un séjour exceptionnel</p>
+          </div>
+        </div>
+
+        <!-- Arrows should be OUTSIDE all slides -->
+        <a class="slide-nav prev" onclick="changeSlide(-1)">&#10094;</a>
+        <a class="slide-nav next" onclick="changeSlide(1)">&#10095;</a>
+      </div>
+
+      <button class="cta-button" onclick="window.location.href='booking.html'">
+        Réservez maintenant
+      </button>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+      <h2>Nos Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏖️</div>
+          <h3>Voyages Plage</h3>
+          <p>
+            Profitez du soleil et de la mer dans les plus belles destinations
+            balnéaires du monde
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👨‍👩‍👧‍👦</div>
+          <h3>Séjours Famille</h3>
+          <p>
+            Des vacances parfaites pour toute la famille avec activités pour
+            tous les âges
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">❤️</div>
+          <h3>Lunes de Miel</h3>
+          <p>Célébrez votre amour dans des lieux enchanteurs et romantiques</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⛰️</div>
+          <h3>Aventure</h3>
+          <p>
+            Des expériences adrénaline dans la nature pour les amateurs de
+            sensations fortes
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section class="promotions">
+      <h2>Offres Spéciales</h2>
+      <div class="promotions-grid">
+        <div class="promo-card">
+          <div class="promo-badge">🔥 OFFRE LIMITÉE</div>
+          <h3>-20% Caraïbes</h3>
+          <p>Jusqu'au 30 décembre</p>
+          <div class="promo-details">
+            Économisez jusqu'à 500€ sur votre séjour dans les îles paradisiaques
+            des Caraïbes
+          </div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge">🎁 BONUS</div>
+          <h3>Nuit Gratuite</h3>
+          <p>Réservez 5 nuits, la 6ème offerte</p>
+          <div class="promo-details">
+            Valable sur une sélection d'hôtels premium dans le monde entier
+          </div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge">⏰ EARLY BIRD</div>
+          <h3>-15% Anticipée</h3>
+          <p>Réservations 90 jours à l'avance</p>
+          <div class="promo-details">
+            Planifiez tôt et profitez de réductions exceptionnelles sur toutes
+            destinations
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>TravelDream</h4>
+          <p>Réalisant vos rêves de voyage depuis 2015</p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>Téléphone: +216 71 123 456</p>
+          <p>Email: info@traveldream.tn</p>
+          <p>Adresse: Sousse, Tunisie</p>
+        </div>
+        <div class="footer-section">
+          <h4>Réseaux Sociaux</h4>
+          <div class="social-links">
+            <a href="#" class="social-icon">Facebook</a>
+            <a href="#" class="social-icon">Instagram</a>
+            <a href="#" class="social-icon">Twitter</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 TravelDream. Tous droits réservés.</p>
+      </div>
+    </footer>
+
+    <script>
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+
+      function showSlide(n) {
+        slides.forEach((slide) => slide.classList.remove("active"));
+
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add("active");
+      }
+
+      function changeSlide(n) {
+        showSlide(currentSlide + n);
+      }
+
+      // Initialize first slide
+      showSlide(0);
+
+      // Auto-advance slideshow every 5 seconds
+      setInterval(() => {
+        changeSlide(1);
+      }, 5000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - TravelDream</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-blue: #0066cc;
+        --accent-teal: #00a896;
+        --success-green: #28a745;
+        --error-red: #dc3545;
+        --text-dark: #1a1a1a;
+        --text-light: #666666;
+        --bg-light: #f8f9fa;
+        --white: #ffffff;
+        --border-color: #e0e0e0;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        background: var(--bg-light);
+      }
+
+      /* ===== HEADER ===== */
+      .header {
+        background: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+      }
+
+      .logo h1 {
+        color: var(--primary-blue);
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary-blue);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-teal);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* ===== HERO SECTION ===== */
+      .contact-hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--accent-teal)
+        );
+        color: var(--white);
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+
+      .contact-hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .contact-hero p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* ===== CONTACT CONTAINER ===== */
+      .contact-container {
+        max-width: 1200px;
+        margin: -2rem auto 0;
+        padding: 0 2rem 3rem;
+        position: relative;
+      }
+
+      .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      /* ===== FORM SECTION ===== */
+      .contact-form-section {
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .contact-form-section h2 {
+        color: var(--primary-blue);
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      .form-group label .required {
+        color: var(--error-red);
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.9rem;
+        border: 2px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+      }
+
+      .form-group input.error,
+      .form-group textarea.error {
+        border-color: var(--error-red);
+      }
+
+      .form-group input.success,
+      .form-group textarea.success {
+        border-color: var(--success-green);
+      }
+
+      .error-message {
+        color: var(--error-red);
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .submit-button {
+        background: var(--primary-blue);
+        color: var(--white);
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+      }
+
+      .submit-button:hover:not(:disabled) {
+        background: var(--accent-teal);
+        transform: scale(1.02);
+      }
+
+      .submit-button:disabled {
+        background: var(--text-light);
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      /* ===== INFO SECTION ===== */
+      .contact-info-section {
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .contact-info-section h2 {
+        color: var(--primary-blue);
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+      }
+
+      .info-item {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: var(--bg-light);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .info-item:hover {
+        transform: translateX(5px);
+        box-shadow: var(--shadow);
+      }
+
+      .info-item-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .info-icon {
+        font-size: 2rem;
+        width: 50px;
+        height: 50px;
+        background: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow);
+      }
+
+      .info-item h3 {
+        color: var(--primary-blue);
+        font-size: 1.2rem;
+      }
+
+      .info-item p {
+        color: var(--text-light);
+        line-height: 1.7;
+        margin-left: 66px;
+      }
+
+      .info-item a {
+        color: var(--accent-teal);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .info-item a:hover {
+        color: var(--primary-blue);
+      }
+
+      /* ===== MAP SECTION ===== */
+      .map-section {
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .map-section h2 {
+        text-align: center;
+        color: var(--primary-blue);
+        margin-bottom: 2rem;
+        font-size: 2rem;
+      }
+
+      .map-container {
+        width: 100%;
+        height: 450px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* ===== SUCCESS MESSAGE ===== */
+      .success-message {
+        background: var(--success-green);
+        color: var(--white);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        display: none;
+        animation: slideDown 0.3s ease;
+      }
+
+      .success-message.show {
+        display: block;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .success-message h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+      }
+
+      /* ===== FAQ SECTION ===== */
+      .faq-section {
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        margin-top: 2rem;
+      }
+
+      .faq-section h2 {
+        color: var(--primary-blue);
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .faq-item {
+        margin-bottom: 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        background: var(--bg-light);
+        padding: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--text-dark);
+        transition: all 0.3s ease;
+      }
+
+      .faq-question:hover {
+        background: var(--primary-blue);
+        color: var(--white);
+      }
+
+      .faq-question.active {
+        background: var(--primary-blue);
+        color: var(--white);
+      }
+
+      .faq-arrow {
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .faq-question.active .faq-arrow {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0 1.2rem;
+      }
+
+      .faq-answer.show {
+        max-height: 300px;
+        padding: 1.2rem;
+      }
+
+      .faq-answer p {
+        color: var(--text-light);
+        line-height: 1.7;
+      }
+
+      /* ===== FOOTER ===== */
+      .footer {
+        background: var(--text-dark);
+        color: var(--white);
+        margin-top: 4rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 3rem 2rem;
+      }
+
+      .footer-section h4 {
+        color: var(--accent-teal);
+        margin-bottom: 1rem;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .contact-wrapper {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .map-container {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <h1>TravelDream</h1>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-link">Accueil</a>
+          <a href="destinations.html" class="nav-link">Destinations</a>
+          <a href="booking.html" class="nav-link">Réservations</a>
+          <a href="about.html" class="nav-link">À propos</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+      <h1>Contactez-Nous</h1>
+      <p>
+        Notre équipe est là pour répondre à toutes vos questions et vous aider à
+        planifier votre prochain voyage
+      </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-container">
+      <div class="contact-wrapper">
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+          <div class="success-message" id="successMessage">
+            <h3>✓ Message envoyé avec succès!</h3>
+            <p>
+              Merci de nous avoir contactés. Nous vous répondrons dans les 24
+              heures.
+            </p>
+          </div>
+
+          <h2>Envoyez-nous un Message</h2>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName"
+                >Nom complet <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="contactName"
+                name="contactName"
+                placeholder="Rabeb Becha"
+              />
+              <span class="error-message" id="name-error"
+                >Veuillez entrer votre nom</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail"
+                >Email <span class="required">*</span></label
+              >
+              <input
+                type="email"
+                id="contactEmail"
+                name="contactEmail"
+                placeholder="rabeb.becha@example.com"
+              />
+              <span class="error-message" id="email-error"
+                >Veuillez entrer un email valide</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone">Téléphone</label>
+              <input
+                type="tel"
+                id="contactPhone"
+                name="contactPhone"
+                placeholder="+216 XX XXX XXX"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject"
+                >Sujet <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="contactSubject"
+                name="contactSubject"
+                placeholder="Demande d'information"
+              />
+              <span class="error-message" id="subject-error"
+                >Veuillez entrer un sujet</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage"
+                >Message <span class="required">*</span></label
+              >
+              <textarea
+                id="contactMessage"
+                name="contactMessage"
+                rows="6"
+                placeholder="Décrivez votre demande..."
+              ></textarea>
+              <span class="error-message" id="message-error"
+                >Veuillez entrer votre message</span
+              >
+            </div>
+
+            <button type="submit" class="submit-button">
+              Envoyer le Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info-section">
+          <h2>Nos Coordonnées</h2>
+
+          <div class="info-item">
+            <div class="info-item-header">
+              <div class="info-icon">📍</div>
+              <h3>Adresse</h3>
+            </div>
+            <p>Avenue de la Mer, Sousse<br />4000 Sousse, Tunisie</p>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-header">
+              <div class="info-icon">📞</div>
+              <h3>Téléphone</h3>
+            </div>
+            <p>
+              <a href="tel:+21671123456">+216 71 123 456</a><br />
+              <a href="tel:+21673654321">+216 73 654 321</a><br />
+              <small style="color: var(--text-light)">Disponible 24/7</small>
+            </p>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-header">
+              <div class="info-icon">✉️</div>
+              <h3>Email</h3>
+            </div>
+            <p>
+              <a href="mailto:info@traveldream.tn">info@traveldream.tn</a><br />
+              <a href="mailto:support@traveldream.tn">support@traveldream.tn</a
+              ><br />
+              <small style="color: var(--text-light)">Réponse sous 24h</small>
+            </p>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-header">
+              <div class="info-icon">⏰</div>
+              <h3>Horaires d'Ouverture</h3>
+            </div>
+            <p>
+              Lundi - Vendredi: 9:00 - 18:00<br />
+              Samedi: 10:00 - 16:00<br />
+              Dimanche: Fermé<br />
+              <small style="color: var(--accent-teal); font-weight: 600"
+                >Service téléphonique 24/7</small
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps Section -->
+      <div class="map-section">
+        <h2>🗺️ Trouvez-nous sur la carte</h2>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3253.5445844726847!2d10.632234!3d35.825544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13082196e15e5f45%3A0x1234567890!2sSousse%2C%20Tunisia!5e0!3m2!1sfr!2stn!4v1234567890"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <h2>Questions Fréquentes</h2>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Comment puis-je réserver un voyage?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Vous pouvez réserver directement en ligne via notre page de
+              réservations, par téléphone au +216 71 123 456, ou en visitant
+              notre agence à Sousse. Notre équipe vous guidera à chaque étape.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Quels modes de paiement acceptez-vous?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Nous acceptons les cartes bancaires (Visa, Mastercard), les
+              virements bancaires, et les paiements en espèces à notre agence.
+              Des facilités de paiement sont disponibles pour certains forfaits.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Puis-je annuler ou modifier ma réservation?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Oui, vous pouvez modifier ou annuler votre réservation selon nos
+              conditions générales. Les frais d'annulation varient selon le
+              délai: gratuit jusqu'à 30 jours avant, 50% entre 30-15 jours, et
+              100% moins de 15 jours avant le départ.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Les voyages sont-ils assurés?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Oui, tous nos forfaits incluent une assurance de base. Nous
+              proposons également des assurances complémentaires (annulation,
+              rapatriement, bagages) pour une protection optimale.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>TravelDream</h4>
+          <p>Réalisant vos rêves de voyage depuis 2015</p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>Téléphone: +216 71 123 456</p>
+          <p>Email: info@traveldream.tn</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const form = document.getElementById("contactForm");
+      const fields = {
+        contactName: {
+          validate: (val) => val.trim().length >= 2,
+          errorMsg: "Veuillez entrer votre nom (min 2 caractères)",
+        },
+        contactEmail: {
+          validate: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
+          errorMsg: "Veuillez entrer un email valide",
+        },
+        contactSubject: {
+          validate: (val) => val.trim().length >= 3,
+          errorMsg: "Veuillez entrer un sujet (min 3 caractères)",
+        },
+        contactMessage: {
+          validate: (val) => val.trim().length >= 10,
+          errorMsg: "Votre message doit contenir au moins 10 caractères",
+        },
+      };
+
+      // Real-time validation
+      Object.keys(fields).forEach((fieldName) => {
+        const input = document.getElementById(fieldName);
+        input.addEventListener("input", () => validateField(fieldName));
+        input.addEventListener("blur", () => validateField(fieldName));
+      });
+
+      function validateField(fieldName) {
+        const input = document.getElementById(fieldName);
+        const errorId =
+          fieldName.replace("contact", "").toLowerCase() + "-error";
+        const errorMsg = document.getElementById(errorId);
+        const field = fields[fieldName];
+
+        input.classList.remove("error", "success");
+        if (errorMsg) errorMsg.classList.remove("show");
+
+        if (!input.value) return false;
+
+        const isValid = field.validate(input.value);
+
+        if (isValid) {
+          input.classList.add("success");
+          return true;
+        } else {
+          input.classList.add("error");
+          if (errorMsg) {
+            errorMsg.textContent = field.errorMsg;
+            errorMsg.classList.add("show");
+          }
+          return false;
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Validate all required fields
+        let allValid = true;
+        Object.keys(fields).forEach((fieldName) => {
+          if (!validateField(fieldName)) {
+            allValid = false;
+          }
+        });
+
+        if (!allValid) {
+          return;
+        }
+
+        // Show success message
+        const successMsg = document.getElementById("successMessage");
+        successMsg.classList.add("show");
+
+        // Reset form
+        form.reset();
+
+        // Remove success/error classes
+        Object.keys(fields).forEach((fieldName) => {
+          document
+            .getElementById(fieldName)
+            .classList.remove("success", "error");
+        });
+
+        // Scroll to success message
+        successMsg.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          successMsg.classList.remove("show");
+        }, 5000);
+      });
+
+      function toggleFaq(element) {
+        const answer = element.nextElementSibling;
+        const allQuestions = document.querySelectorAll(".faq-question");
+        const allAnswers = document.querySelectorAll(".faq-answer");
+
+        // Close all other FAQs
+        allQuestions.forEach((q) => {
+          if (q !== element) {
+            q.classList.remove("active");
+          }
+        });
+        allAnswers.forEach((a) => {
+          if (a !== answer) {
+            a.classList.remove("show");
+          }
+        });
+
+        // Toggle current FAQ
+        element.classList.toggle("active");
+        answer.classList.toggle("show");
+      }
+    </script>
+  </body>
+</html>
